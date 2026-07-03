@@ -63,7 +63,7 @@
         },
         "links": [
             { "label": "Email", "value": "hey@manuworks.dev", "href": "mailto:hey@manuworks.dev" },
-            { "label": "LinkedIn", "value": "/in/yourprofile", "href": "" },
+            { "label": "LinkedIn", "value": "/in/manuworks", "href": "www.linkedin.com/in/manuworks" },
             { "label": "GitHub", "value": "@ManudevWorks", "href": "https://github.com/ManudevWorks" }
         ]
     },
