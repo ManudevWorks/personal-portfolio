@@ -71,6 +71,25 @@ function formatDate(dateInput) {
     }).format(d);
 }
 
+/** JSON-LD BreadcrumbList; crumbs = [[name, path], ...] */
+function breadcrumbSchema(crumbs) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": crumbs.map(([name, urlPath], i) => ({
+            "@type": "ListItem",
+            "position": i + 1,
+            "name": name,
+            "item": `${site.canonical_url}${urlPath}`
+        }))
+    };
+}
+
+/** Nunjucks statement with the per-page metadata read by components/meta-tags.njk */
+function pageMeta(meta) {
+    return `{% set page = ${JSON.stringify(meta)} %}`;
+}
+
 // ── Main ─────────────────────────────────────────────────────────────────────
 
 function build() {
@@ -106,7 +125,7 @@ function build() {
 
         // Pre-render HTML blocks so the layout never needs Nunjucks logic for them
         const coverHtml = cover
-            ? `<img class="resenha__cover-img resenha__cover-img--${type}" src="/assets/media/resenhas/${cover}" alt="Capa de ${title.replace(/"/g, "&quot;")}">`
+            ? `<img class="resenha__cover-img resenha__cover-img--${type}" src="/assets/media/resenhas/${cover}" alt="Capa de ${title.replace(/"/g, "&quot;")}" width="800" height="${type === "musica" ? 800 : 1200}">`
             : "";
 
         const ratingHtml = rating != null
@@ -143,11 +162,25 @@ function build() {
             } : {}),
             ...(cover ? { "image": `${site.canonical_url}/assets/media/resenhas/${cover}` } : {})
         };
-        const schemaHtml = `<script type="application/ld+json">\n${JSON.stringify(schemaObj, null, 4)}\n</script>`;
+        const breadcrumbObj = breadcrumbSchema([
+            ["Início", "/"],
+            ["Resenhas", "/resenhas/"],
+            [title, `/resenhas/${slug}/`],
+        ]);
+        const schemaHtml = [schemaObj, breadcrumbObj]
+            .map(obj => `<script type="application/ld+json">\n${JSON.stringify(obj, null, 4)}\n</script>`)
+            .join("\n");
 
         const itemNjk =
 `{# AUTO-GENERATED from src/content/resenhas/${file} — do not edit, re-run npm run resenhas #}
 {% extends "layouts/resenha.njk" %}
+${pageMeta({
+    title: `${title}${author ? `, de ${author}` : ""}: resenha | Manu Works`,
+    description: excerpt,
+    path: `/resenhas/${slug}/`,
+    type: "article",
+    image: cover ? `/assets/media/resenhas/${cover}` : site.og_image,
+})}
 
 {% block resenha_cover %}${coverHtml}{% endblock %}
 {% block resenha_type_pill %}${typePillHtml}{% endblock %}
@@ -181,6 +214,11 @@ ${bodyHtml}
 `{# AUTO-GENERATED for type: ${type} — do not edit, re-run npm run resenhas #}
 {% extends "layouts/base.njk" %}
 {% set current_type = ${JSON.stringify(type)} %}
+${pageMeta({
+    title: `Resenhas: ${typeLabel(type)} | Manu Works`,
+    description: `Resenhas de ${site.author} na categoria ${typeLabel(type)}.`,
+    path: `/resenhas/tipo/${slugify(type)}/`,
+})}
 
 {% block content %}
 {% include "components/resenha-list.njk" %}

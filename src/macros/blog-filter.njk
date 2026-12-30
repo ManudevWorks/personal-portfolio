@@ -7,10 +7,10 @@
         >Todos</a>
         {% for tag in allTags %}
             <a
-                href="/blog/tag/{{ tag }}/"
-                class="blog-filter{% if tag == current_tag %} is-active{% endif %}"
-                {% if tag == current_tag %}aria-current="page"{% endif %}
-            >{{ tag }}</a>
+                href="/blog/tag/{{ tag.slug }}/"
+                class="blog-filter{% if tag.name == current_tag %} is-active{% endif %}"
+                {% if tag.name == current_tag %}aria-current="page"{% endif %}
+            >{{ tag.name }}</a>
         {% endfor %}
     </nav>
 {% endmacro %}

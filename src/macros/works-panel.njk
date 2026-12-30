@@ -9,8 +9,8 @@
                 src="/assets/media/{{ project.image }}"
                 alt="Screenshot de {{ project.title }}"
                 loading="lazy"
-                width="1200"
-                height="800"
+                width="{{ project.image_width or 1200 }}"
+                height="{{ project.image_height or 800 }}"
             >
         </div>
         <div class="works-panel__body">

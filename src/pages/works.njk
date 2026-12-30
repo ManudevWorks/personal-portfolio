@@ -1,10 +1,15 @@
 {% extends "layouts/base.njk" %}
+{% set page = {
+    title: "Portfólio de Trabalhos | Manu Works",
+    description: "Projetos web de Emanuel F., desenvolvedor e designer: aplicações, ferramentas e estudos de design e desenvolvimento.",
+    path: "/works/"
+} %}
 {% import "macros/section-heading.njk" as section_heading %}
 
 {% block content %}
     <div class="works-header side-section">
         <div class="section__wrapper">
-            {{ section_heading.render(works.heading) }}
+            {{ section_heading.render(works.heading, 1) }}
         </div>
     </div>
 
@@ -27,7 +32,7 @@
                 "@type": "CreativeWork",
                 "name": "{{ project.title }}",
                 "description": "{{ project.description }}"{% if project.image %},
-                "image": "{{ site.canonical_url }}/assets/media/works/{{ project.image }}"{% endif %}{% if project.link %},
+                "image": "{{ site.canonical_url }}/assets/media/{{ project.image }}"{% endif %}{% if project.link %},
                 "url": "{{ project.link }}"{% endif %}
             }
         }{% if not loop.last %},{% endif %}

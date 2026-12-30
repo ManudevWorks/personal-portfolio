@@ -4,13 +4,14 @@
         "lang": "pt-BR",
         "canonical_url": "https://manuworks.dev",
         "author": "Emanuel F.",
-        "desc": "A quem as casualidades da internet trouxeram aqui, sê bem-vindo. Aqui vivem ideias e projetos registrados para quem quiser conhecer.",
-        "site_name": "manuworkds.dev",
+        "desc": "Portfólio de Emanuel F., desenvolvedor e designer. Projetos web, textos sobre desenvolvimento e linguagem, e resenhas de livros e discos.",
+        "og_image": "/assets/media/og-image.png",
+        "site_name": "manuworks.dev",
         "theme_color": "#FAF8F5",
         "job_title": "Desenvolvedor",
         "social": {
-            "github": "",
-            "linkedin": "",
+            "github": "https://github.com/ManudevWorks",
+            "linkedin": "https://www.linkedin.com/in/manuworks",
             "skoob": ""
         }
     },
@@ -63,7 +64,7 @@
         },
         "links": [
             { "label": "Email", "value": "hey@manuworks.dev", "href": "mailto:hey@manuworks.dev" },
-            { "label": "LinkedIn", "value": "/in/manuworks", "href": "www.linkedin.com/in/manuworks" },
+            { "label": "LinkedIn", "value": "/in/manuworks", "href": "https://www.linkedin.com/in/manuworks" },
             { "label": "GitHub", "value": "@ManudevWorks", "href": "https://github.com/ManudevWorks" }
         ]
     },
@@ -83,6 +84,8 @@
                 "description": "Plataforma de ensino de Grego Antigo de forma gamificada.",
                 "tags": ["Svelte", "Node.js", "Gamificação"],
                 "image": "images/greek-mathesis.png",
+                "image_width": 1753,
+                "image_height": 992,
                 "link": "https://greek-mathesis.vercel.app/"
             },
             {
@@ -92,6 +95,8 @@
                 "description": "Uma estrutura limpa para criar sites rápidos e bem-acabados, com templates organizados, estilos em Sass, scripts modulares e recursos otimizados.",
                 "tags": ["Nunjucks", "Webpack", "SCSS"],
                 "image": "images/mythos.png",
+                "image_width": 1745,
+                "image_height": 985,
                 "link": "https://github.com/ManudevWorks/mythos"
             }
         ]
@@ -139,6 +144,8 @@
                 "description": "Plataforma de ensino de Grego Antigo de forma gamificada.",
                 "tags": ["Svelte", "Node.js", "Gamificação"],
                 "image": "images/greek-mathesis.png",
+                "image_width": 1753,
+                "image_height": 992,
                 "link": "https://greek-mathesis.vercel.app/"
             },
             {
@@ -148,6 +155,8 @@
                 "description": "Uma estrutura limpa para criar sites rápidos e bem-acabados, com templates organizados, estilos em Sass, scripts modulares e recursos otimizados.",
                 "tags": ["Nunjucks", "Webpack", "SCSS"],
                 "image": "images/mythos.png",
+                "image_width": 1745,
+                "image_height": 985,
                 "link": "https://github.com/ManudevWorks/mythos"
             }
         ]

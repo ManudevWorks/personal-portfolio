@@ -1,4 +1,9 @@
 {% extends "layouts/base.njk" %}
+{% set page = {
+    title: "Resenhas de Livros e Discos | Manu Works",
+    description: resenhas.heading.description,
+    path: "/resenhas/"
+} %}
 {% set current_type = "all" %}
 
 {% block content %}

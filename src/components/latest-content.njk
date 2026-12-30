@@ -60,6 +60,7 @@
                                         src="/assets/media/resenhas/{{ item.cover }}"
                                         alt="{{ item.title }}"
                                         loading="lazy"
+                                        width="800" height="{% if item.type == 'musica' %}800{% else %}1200{% endif %}"
                                         class="latest-content__item-img latest-content__item-img--{{ item.type }}"
                                     >
                                 {% else %}

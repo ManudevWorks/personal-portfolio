@@ -9,6 +9,7 @@
                     src="/assets/media/resenhas/{{ item.cover }}"
                     alt="Capa de {{ item.title }}"
                     loading="lazy"
+                    width="800" height="{% if item.type == 'musica' %}800{% else %}1200{% endif %}"
                 >
             {% else %}
                 <div class="resenha-card__cover-placeholder resenha-card__cover-placeholder--{{ item.type }}"></div>

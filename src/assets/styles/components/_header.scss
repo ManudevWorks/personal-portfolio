@@ -30,12 +30,11 @@ html:has(#hamburger:checked) {
     display: block;
   }
 
-  h1 {
+  .logo {
     margin: 0;
     font-size: var(--font-size-xl);
-  }
-
-  .logo {
+    font-weight: var(--font-weight-light);
+    line-height: 1.5;
     font-family: var(--font-display);
     user-select: none;
     display: flex;

@@ -1,6 +1,6 @@
-{% macro render(heading_object) %}
+{% macro render(heading_object, level=2) %}
     <div class="section__title">
-        <h2 class="section__heading">
+        <h{{ level }} class="section__heading">
             {% for k, title in heading_object.title %}
                 {% if loop.last %}
                     <span class="text-accent">
@@ -11,7 +11,7 @@
                 {% endif %}
                 {% if not loop.last %}<br>{% endif %}
             {% endfor %}
-        </h2>
+        </h{{ level }}>
         {% if heading_object.description %}
             <p class="section__description">
                 {{ heading_object.description }}

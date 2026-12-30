@@ -111,6 +111,7 @@
     &__cover-placeholder {
         display: block;
         width: 100%;
+        height: auto;
         border-radius: var(--radius-md);
         background-color: var(--muted);
         transition: var(--transition-fast);
@@ -269,6 +270,7 @@
     &__cover-img {
         display: block;
         width: 100%;
+        height: auto;
         border-radius: var(--radius-md);
         box-shadow: 0 8px 32px rgba(26, 26, 26, 0.15);
 

@@ -10,6 +10,7 @@
                     src="/assets/media/{{ project.image }}"
                     alt="{{ project.title }}"
                     loading="lazy"
+                    {% if project.image_width %}width="{{ project.image_width }}" height="{{ project.image_height }}"{% endif %}
                 >
                 <div class="work-card__overlay" aria-hidden="true"></div>
             {% else %}

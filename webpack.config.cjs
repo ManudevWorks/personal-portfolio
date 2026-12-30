@@ -41,6 +41,39 @@ const getSitePages = () => {
     return [...staticPages, ...postPages, ...tagPages, ...resenhaPages, ...tipoPages];
 };
 
+// Emits sitemap.xml from the page list. Tag pages are left out (thin listings).
+class SitemapPlugin {
+    apply(compiler) {
+        const { Compilation, sources } = compiler.webpack;
+        compiler.hooks.thisCompilation.tap("SitemapPlugin", (compilation) => {
+            compilation.hooks.processAssets.tap(
+                { name: "SitemapPlugin", stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL },
+                () => compilation.emitAsset("sitemap.xml", new sources.RawSource(buildSitemap()))
+            );
+        });
+    }
+}
+
+const buildSitemap = () => {
+    const lastmod = {};
+    siteData.posts.posts.forEach(p => { lastmod[`blog/${p.slug}/`] = p.date; });
+    siteData.resenhas_data.items.forEach(r => { lastmod[`resenhas/${r.slug}/`] = r.date; });
+
+    const urls = getSitePages()
+        .map(page => page.filename.replace(/index\.html$/, ""))
+        .filter(url => !url.startsWith("blog/tag/"))
+        .map(url => {
+            const date = lastmod[url] ? `<lastmod>${lastmod[url]}</lastmod>` : "";
+            return `  <url><loc>${siteData.site.canonical_url}/${url}</loc>${date}</url>`;
+        });
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join("\n")}
+</urlset>
+`;
+};
+
 const getScripts = () => {
   const files = [
     ...glob.sync("src/assets/scripts/*.js"),
@@ -106,11 +139,16 @@ const getConfig = (env, argv) => {
         },
         plugins: [
             new RemoveEmptyScriptsPlugin(),
+            new SitemapPlugin(),
             new CopyPlugin({
                 patterns: [
                     {
                         from: path.resolve(__dirname, "src/assets/media"),
                         to: "assets/media"
+                    },
+                    {
+                        from: path.resolve(__dirname, "src/static"),
+                        to: "."
                     }
                 ]
             }),

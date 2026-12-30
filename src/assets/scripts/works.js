@@ -19,14 +19,14 @@ class WorksHorizontal extends HTMLElement {
                 // Pin .works-pin (not `this`) so GSAP's DOM swap never touches
                 // the custom element and never triggers disconnectedCallback.
                 const scrollTween = gsap.to(track, {
-                    x: () => -(track.scrollWidth - window.innerWidth),
+                    x: () => -(track.scrollWidth - pinEl.clientWidth),
                     ease: "none",
                     scrollTrigger: {
                         trigger: pinEl,
                         pin: true,
                         scrub: 1,
                         invalidateOnRefresh: true,
-                        end: () => "+=" + (track.scrollWidth - window.innerWidth),
+                        end: () => "+=" + (track.scrollWidth - pinEl.clientWidth),
                     },
                 });
 

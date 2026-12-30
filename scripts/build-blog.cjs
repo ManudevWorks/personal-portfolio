@@ -64,6 +64,25 @@ function formatDate(dateInput) {
     }).format(d);
 }
 
+/** JSON-LD BreadcrumbList; crumbs = [[name, path], ...] */
+function breadcrumbSchema(crumbs) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": crumbs.map(([name, urlPath], i) => ({
+            "@type": "ListItem",
+            "position": i + 1,
+            "name": name,
+            "item": `${site.canonical_url}${urlPath}`
+        }))
+    };
+}
+
+/** Nunjucks statement with the per-page metadata read by components/meta-tags.njk */
+function pageMeta(meta) {
+    return `{% set page = ${JSON.stringify(meta)} %}`;
+}
+
 // ── main ─────────────────────────────────────────────────────────────────────
 
 function build() {
@@ -112,6 +131,7 @@ function build() {
 
         // ── JSON-LD BlogPosting ───────────────────────────────────────────────
         const thumbnail = data.thumbnail || "";
+        const image     = thumbnail ? `/assets/media/blog/${thumbnail}` : site.og_image;
         const schemaObj = {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
@@ -127,15 +147,29 @@ function build() {
                 "@type": "Person",
                 "name": site.author
             },
-            ...(thumbnail ? { "image": `${site.canonical_url}/assets/media/blog/${thumbnail}` } : {}),
+            "image": `${site.canonical_url}${image}`,
             ...(tags.length ? { "keywords": tags.join(", ") } : {})
         };
-        const schemaHtml = `<script type="application/ld+json">\n${JSON.stringify(schemaObj, null, 4)}\n</script>`;
+        const breadcrumbObj = breadcrumbSchema([
+            ["Início", "/"],
+            ["Blog", "/blog/"],
+            [title, `/blog/${slug}/`],
+        ]);
+        const schemaHtml = [schemaObj, breadcrumbObj]
+            .map(obj => `<script type="application/ld+json">\n${JSON.stringify(obj, null, 4)}\n</script>`)
+            .join("\n");
 
         // Write the generated post page
         const postNjk =
 `{# AUTO-GENERATED from src/content/blog/${file} — do not edit, re-run npm run blog #}
 {% extends "layouts/post.njk" %}
+${pageMeta({
+    title: `${title} | Manu Works`,
+    description: excerpt,
+    path: `/blog/${slug}/`,
+    type: "article",
+    image,
+})}
 
 {% block post_title %}${title}{% endblock %}
 {% block post_date_iso %}${dateIso}{% endblock %}
@@ -159,15 +193,19 @@ ${bodyHtml}
     for (const p of posts) {
         for (const t of p.tags) tagSet.add(t);
     }
-    const allTags = [...tagSet].sort();
+    const allTags = [...tagSet].sort().map(name => ({ name, slug: slugify(name) }));
 
     // Write per-tag listing pages
-    for (const tag of allTags) {
-        const tagSlug = slugify(tag);
+    for (const { name: tag, slug: tagSlug } of allTags) {
         const tagNjk =
 `{# AUTO-GENERATED for tag: ${tag} — do not edit, re-run npm run blog #}
 {% extends "layouts/base.njk" %}
 {% set current_tag = ${JSON.stringify(tag)} %}
+${pageMeta({
+    title: `Textos sobre ${tag} | Manu Works`,
+    description: `Textos do blog de ${site.author} sobre ${tag}.`,
+    path: `/blog/tag/${tagSlug}/`,
+})}
 
 {% block content %}
 {% include "components/blog-list.njk" %}
@@ -181,7 +219,7 @@ ${bodyHtml}
     const postsJson = { posts, allTags };
     fs.writeFileSync(POSTS_JSON, JSON.stringify(postsJson, null, 2), "utf8");
 
-    console.log(`[build-blog] ${posts.length} post(s), ${allTags.length} tag(s): ${allTags.join(", ")}`);
+    console.log(`[build-blog] ${posts.length} post(s), ${allTags.length} tag(s): ${allTags.map(t => t.name).join(", ")}`);
 }
 
 build();

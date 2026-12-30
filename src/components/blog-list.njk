@@ -4,7 +4,7 @@
 
 <section id="blog" class="side-section">
     <div class="section__wrapper">
-        {{ section_heading.render(blog.heading) }}
+        {{ section_heading.render(blog.heading, 1) }}
     </div>
 
     {{ blog_filter.render(posts.allTags, current_tag) }}

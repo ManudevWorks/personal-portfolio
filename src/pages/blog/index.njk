@@ -1,4 +1,9 @@
 {% extends "layouts/base.njk" %}
+{% set page = {
+    title: "Blog & Escritos | Manu Works",
+    description: blog.heading.description,
+    path: "/blog/"
+} %}
 {% set current_tag = "all" %}
 
 {% block content %}
